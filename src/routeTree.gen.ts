@@ -14,15 +14,26 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAplicacionesRouteImport } from './routes/_authenticated/aplicaciones'
 import { Route as AuthenticatedAuditoriaRouteImport } from './routes/_authenticated/auditoria'
+import { Route as AuthenticatedAuditoriaFinancieraRouteImport } from './routes/_authenticated/auditoria-financiera'
+import { Route as AuthenticatedCobrosRouteImport } from './routes/_authenticated/cobros'
+import { Route as AuthenticatedComprasRouteImport } from './routes/_authenticated/compras'
 import { Route as AuthenticatedConsumoRouteImport } from './routes/_authenticated/consumo'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDocumentalRouteImport } from './routes/_authenticated/documental'
+import { Route as AuthenticatedFacturacionRouteImport } from './routes/_authenticated/facturacion'
+import { Route as AuthenticatedFinancieroRouteImport } from './routes/_authenticated/financiero'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
 import { Route as AuthenticatedOrganizacionesRouteImport } from './routes/_authenticated/organizaciones'
+import { Route as AuthenticatedPagosRouteImport } from './routes/_authenticated/pagos'
+import { Route as AuthenticatedParametrizacionRouteImport } from './routes/_authenticated/parametrizacion'
 import { Route as AuthenticatedPermisosRouteImport } from './routes/_authenticated/permisos'
+import { Route as AuthenticatedSoporteRouteImport } from './routes/_authenticated/soporte'
 import { Route as AuthenticatedSuscripcionesRouteImport } from './routes/_authenticated/suscripciones'
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
 import { Route as AuthenticatedCrmIndexRouteImport } from './routes/_authenticated/crm.index'
 import { Route as AuthenticatedCrmClienteIdRouteImport } from './routes/_authenticated/crm.$clienteId'
+import { Route as ApiPublicIpRouteImport } from './routes/api/public/ip'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -49,9 +60,46 @@ const AuthenticatedAuditoriaRoute = AuthenticatedAuditoriaRouteImport.update({
   path: '/auditoria',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAuditoriaFinancieraRoute =
+  AuthenticatedAuditoriaFinancieraRouteImport.update({
+    id: '/auditoria-financiera',
+    path: '/auditoria-financiera',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCobrosRoute = AuthenticatedCobrosRouteImport.update({
+  id: '/cobros',
+  path: '/cobros',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedComprasRoute = AuthenticatedComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedConsumoRoute = AuthenticatedConsumoRouteImport.update({
   id: '/consumo',
   path: '/consumo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDocumentalRoute = AuthenticatedDocumentalRouteImport.update({
+  id: '/documental',
+  path: '/documental',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFacturacionRoute =
+  AuthenticatedFacturacionRouteImport.update({
+    id: '/facturacion',
+    path: '/facturacion',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinancieroRoute = AuthenticatedFinancieroRouteImport.update({
+  id: '/financiero',
+  path: '/financiero',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
@@ -71,9 +119,25 @@ const AuthenticatedOrganizacionesRoute =
     path: '/organizaciones',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPagosRoute = AuthenticatedPagosRouteImport.update({
+  id: '/pagos',
+  path: '/pagos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedParametrizacionRoute =
+  AuthenticatedParametrizacionRouteImport.update({
+    id: '/parametrizacion',
+    path: '/parametrizacion',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPermisosRoute = AuthenticatedPermisosRouteImport.update({
   id: '/permisos',
   path: '/permisos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSoporteRoute = AuthenticatedSoporteRouteImport.update({
+  id: '/soporte',
+  path: '/soporte',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSuscripcionesRoute =
@@ -98,20 +162,36 @@ const AuthenticatedCrmClienteIdRoute =
     path: '/crm/$clienteId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicIpRoute = ApiPublicIpRouteImport.update({
+  id: '/api/public/ip',
+  path: '/api/public/ip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/aplicaciones': typeof AuthenticatedAplicacionesRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/auditoria-financiera': typeof AuthenticatedAuditoriaFinancieraRoute
+  '/cobros': typeof AuthenticatedCobrosRoute
+  '/compras': typeof AuthenticatedComprasRoute
   '/consumo': typeof AuthenticatedConsumoRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/documental': typeof AuthenticatedDocumentalRoute
+  '/facturacion': typeof AuthenticatedFacturacionRoute
+  '/financiero': typeof AuthenticatedFinancieroRoute
   '/home': typeof AuthenticatedHomeRoute
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/organizaciones': typeof AuthenticatedOrganizacionesRoute
+  '/pagos': typeof AuthenticatedPagosRoute
+  '/parametrizacion': typeof AuthenticatedParametrizacionRoute
   '/permisos': typeof AuthenticatedPermisosRoute
+  '/soporte': typeof AuthenticatedSoporteRoute
   '/suscripciones': typeof AuthenticatedSuscripcionesRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/crm/$clienteId': typeof AuthenticatedCrmClienteIdRoute
+  '/api/public/ip': typeof ApiPublicIpRoute
   '/crm/': typeof AuthenticatedCrmIndexRoute
 }
 export interface FileRoutesByTo {
@@ -119,14 +199,25 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/aplicaciones': typeof AuthenticatedAplicacionesRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/auditoria-financiera': typeof AuthenticatedAuditoriaFinancieraRoute
+  '/cobros': typeof AuthenticatedCobrosRoute
+  '/compras': typeof AuthenticatedComprasRoute
   '/consumo': typeof AuthenticatedConsumoRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/documental': typeof AuthenticatedDocumentalRoute
+  '/facturacion': typeof AuthenticatedFacturacionRoute
+  '/financiero': typeof AuthenticatedFinancieroRoute
   '/home': typeof AuthenticatedHomeRoute
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/organizaciones': typeof AuthenticatedOrganizacionesRoute
+  '/pagos': typeof AuthenticatedPagosRoute
+  '/parametrizacion': typeof AuthenticatedParametrizacionRoute
   '/permisos': typeof AuthenticatedPermisosRoute
+  '/soporte': typeof AuthenticatedSoporteRoute
   '/suscripciones': typeof AuthenticatedSuscripcionesRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/crm/$clienteId': typeof AuthenticatedCrmClienteIdRoute
+  '/api/public/ip': typeof ApiPublicIpRoute
   '/crm': typeof AuthenticatedCrmIndexRoute
 }
 export interface FileRoutesById {
@@ -136,14 +227,25 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/aplicaciones': typeof AuthenticatedAplicacionesRoute
   '/_authenticated/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/_authenticated/auditoria-financiera': typeof AuthenticatedAuditoriaFinancieraRoute
+  '/_authenticated/cobros': typeof AuthenticatedCobrosRoute
+  '/_authenticated/compras': typeof AuthenticatedComprasRoute
   '/_authenticated/consumo': typeof AuthenticatedConsumoRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/documental': typeof AuthenticatedDocumentalRoute
+  '/_authenticated/facturacion': typeof AuthenticatedFacturacionRoute
+  '/_authenticated/financiero': typeof AuthenticatedFinancieroRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/_authenticated/organizaciones': typeof AuthenticatedOrganizacionesRoute
+  '/_authenticated/pagos': typeof AuthenticatedPagosRoute
+  '/_authenticated/parametrizacion': typeof AuthenticatedParametrizacionRoute
   '/_authenticated/permisos': typeof AuthenticatedPermisosRoute
+  '/_authenticated/soporte': typeof AuthenticatedSoporteRoute
   '/_authenticated/suscripciones': typeof AuthenticatedSuscripcionesRoute
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
   '/_authenticated/crm/$clienteId': typeof AuthenticatedCrmClienteIdRoute
+  '/api/public/ip': typeof ApiPublicIpRoute
   '/_authenticated/crm/': typeof AuthenticatedCrmIndexRoute
 }
 export interface FileRouteTypes {
@@ -153,14 +255,25 @@ export interface FileRouteTypes {
     | '/auth'
     | '/aplicaciones'
     | '/auditoria'
+    | '/auditoria-financiera'
+    | '/cobros'
+    | '/compras'
     | '/consumo'
+    | '/dashboard'
+    | '/documental'
+    | '/facturacion'
+    | '/financiero'
     | '/home'
     | '/notificaciones'
     | '/organizaciones'
+    | '/pagos'
+    | '/parametrizacion'
     | '/permisos'
+    | '/soporte'
     | '/suscripciones'
     | '/usuarios'
     | '/crm/$clienteId'
+    | '/api/public/ip'
     | '/crm/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -168,14 +281,25 @@ export interface FileRouteTypes {
     | '/auth'
     | '/aplicaciones'
     | '/auditoria'
+    | '/auditoria-financiera'
+    | '/cobros'
+    | '/compras'
     | '/consumo'
+    | '/dashboard'
+    | '/documental'
+    | '/facturacion'
+    | '/financiero'
     | '/home'
     | '/notificaciones'
     | '/organizaciones'
+    | '/pagos'
+    | '/parametrizacion'
     | '/permisos'
+    | '/soporte'
     | '/suscripciones'
     | '/usuarios'
     | '/crm/$clienteId'
+    | '/api/public/ip'
     | '/crm'
   id:
     | '__root__'
@@ -184,14 +308,25 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/aplicaciones'
     | '/_authenticated/auditoria'
+    | '/_authenticated/auditoria-financiera'
+    | '/_authenticated/cobros'
+    | '/_authenticated/compras'
     | '/_authenticated/consumo'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/documental'
+    | '/_authenticated/facturacion'
+    | '/_authenticated/financiero'
     | '/_authenticated/home'
     | '/_authenticated/notificaciones'
     | '/_authenticated/organizaciones'
+    | '/_authenticated/pagos'
+    | '/_authenticated/parametrizacion'
     | '/_authenticated/permisos'
+    | '/_authenticated/soporte'
     | '/_authenticated/suscripciones'
     | '/_authenticated/usuarios'
     | '/_authenticated/crm/$clienteId'
+    | '/api/public/ip'
     | '/_authenticated/crm/'
   fileRoutesById: FileRoutesById
 }
@@ -199,6 +334,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiPublicIpRoute: typeof ApiPublicIpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -238,11 +374,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAuditoriaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/auditoria-financiera': {
+      id: '/_authenticated/auditoria-financiera'
+      path: '/auditoria-financiera'
+      fullPath: '/auditoria-financiera'
+      preLoaderRoute: typeof AuthenticatedAuditoriaFinancieraRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/cobros': {
+      id: '/_authenticated/cobros'
+      path: '/cobros'
+      fullPath: '/cobros'
+      preLoaderRoute: typeof AuthenticatedCobrosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compras': {
+      id: '/_authenticated/compras'
+      path: '/compras'
+      fullPath: '/compras'
+      preLoaderRoute: typeof AuthenticatedComprasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/consumo': {
       id: '/_authenticated/consumo'
       path: '/consumo'
       fullPath: '/consumo'
       preLoaderRoute: typeof AuthenticatedConsumoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/documental': {
+      id: '/_authenticated/documental'
+      path: '/documental'
+      fullPath: '/documental'
+      preLoaderRoute: typeof AuthenticatedDocumentalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/facturacion': {
+      id: '/_authenticated/facturacion'
+      path: '/facturacion'
+      fullPath: '/facturacion'
+      preLoaderRoute: typeof AuthenticatedFacturacionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financiero': {
+      id: '/_authenticated/financiero'
+      path: '/financiero'
+      fullPath: '/financiero'
+      preLoaderRoute: typeof AuthenticatedFinancieroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/home': {
@@ -266,11 +451,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOrganizacionesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pagos': {
+      id: '/_authenticated/pagos'
+      path: '/pagos'
+      fullPath: '/pagos'
+      preLoaderRoute: typeof AuthenticatedPagosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/parametrizacion': {
+      id: '/_authenticated/parametrizacion'
+      path: '/parametrizacion'
+      fullPath: '/parametrizacion'
+      preLoaderRoute: typeof AuthenticatedParametrizacionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/permisos': {
       id: '/_authenticated/permisos'
       path: '/permisos'
       fullPath: '/permisos'
       preLoaderRoute: typeof AuthenticatedPermisosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/soporte': {
+      id: '/_authenticated/soporte'
+      path: '/soporte'
+      fullPath: '/soporte'
+      preLoaderRoute: typeof AuthenticatedSoporteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suscripciones': {
@@ -301,17 +507,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCrmClienteIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/ip': {
+      id: '/api/public/ip'
+      path: '/api/public/ip'
+      fullPath: '/api/public/ip'
+      preLoaderRoute: typeof ApiPublicIpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAplicacionesRoute: typeof AuthenticatedAplicacionesRoute
   AuthenticatedAuditoriaRoute: typeof AuthenticatedAuditoriaRoute
+  AuthenticatedAuditoriaFinancieraRoute: typeof AuthenticatedAuditoriaFinancieraRoute
+  AuthenticatedCobrosRoute: typeof AuthenticatedCobrosRoute
+  AuthenticatedComprasRoute: typeof AuthenticatedComprasRoute
   AuthenticatedConsumoRoute: typeof AuthenticatedConsumoRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDocumentalRoute: typeof AuthenticatedDocumentalRoute
+  AuthenticatedFacturacionRoute: typeof AuthenticatedFacturacionRoute
+  AuthenticatedFinancieroRoute: typeof AuthenticatedFinancieroRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
   AuthenticatedOrganizacionesRoute: typeof AuthenticatedOrganizacionesRoute
+  AuthenticatedPagosRoute: typeof AuthenticatedPagosRoute
+  AuthenticatedParametrizacionRoute: typeof AuthenticatedParametrizacionRoute
   AuthenticatedPermisosRoute: typeof AuthenticatedPermisosRoute
+  AuthenticatedSoporteRoute: typeof AuthenticatedSoporteRoute
   AuthenticatedSuscripcionesRoute: typeof AuthenticatedSuscripcionesRoute
   AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
   AuthenticatedCrmClienteIdRoute: typeof AuthenticatedCrmClienteIdRoute
@@ -321,11 +544,21 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAplicacionesRoute: AuthenticatedAplicacionesRoute,
   AuthenticatedAuditoriaRoute: AuthenticatedAuditoriaRoute,
+  AuthenticatedAuditoriaFinancieraRoute: AuthenticatedAuditoriaFinancieraRoute,
+  AuthenticatedCobrosRoute: AuthenticatedCobrosRoute,
+  AuthenticatedComprasRoute: AuthenticatedComprasRoute,
   AuthenticatedConsumoRoute: AuthenticatedConsumoRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDocumentalRoute: AuthenticatedDocumentalRoute,
+  AuthenticatedFacturacionRoute: AuthenticatedFacturacionRoute,
+  AuthenticatedFinancieroRoute: AuthenticatedFinancieroRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
   AuthenticatedOrganizacionesRoute: AuthenticatedOrganizacionesRoute,
+  AuthenticatedPagosRoute: AuthenticatedPagosRoute,
+  AuthenticatedParametrizacionRoute: AuthenticatedParametrizacionRoute,
   AuthenticatedPermisosRoute: AuthenticatedPermisosRoute,
+  AuthenticatedSoporteRoute: AuthenticatedSoporteRoute,
   AuthenticatedSuscripcionesRoute: AuthenticatedSuscripcionesRoute,
   AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
   AuthenticatedCrmClienteIdRoute: AuthenticatedCrmClienteIdRoute,
@@ -339,6 +572,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiPublicIpRoute: ApiPublicIpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
